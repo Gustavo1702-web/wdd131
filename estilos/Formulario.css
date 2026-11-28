@@ -7,6 +7,7 @@
   --cor-estrela: #b3541e;
   --cor-opcional: #1a1a8c;
   --fonte: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font: 1em sans-serif;
 }
 
 * { box-sizing: border-box; }
