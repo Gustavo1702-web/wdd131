@@ -8,6 +8,7 @@ const produtos = [
 
 const selecao = document.querySelector("#produto");
 
+
 produtos.forEach((produto) => {
   const opcao = document.createElement("option");
   opcao.value = produto.id;

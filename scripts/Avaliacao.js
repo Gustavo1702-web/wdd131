@@ -4,3 +4,4 @@ localStorage.setItem("contadorAvaliacoes", total);
 
 document.querySelector("#contador").textContent = total;
 document.querySelector("#rotulo").textContent = total === 1 ? "avaliação" : "avaliações";
+screen
