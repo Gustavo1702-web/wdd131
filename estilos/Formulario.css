@@ -1,0 +1,177 @@
+:root {
+  --cor-escura: #2e0f3d;
+  --cor-fundo: #f4f0f6;
+  --cor-cartao: #d9d0de;
+  --cor-texto: #1c1220;
+  --cor-destaque: #6b2c91;
+  --cor-estrela: #b3541e;
+  --cor-opcional: #1a1a8c;
+  --fonte: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: var(--cor-escura);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+header h1 { margin: 0; font-size: 1.6rem; }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 34rem;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  background: var(--cor-cartao);
+  border: 1px solid #b9aec0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campo { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+label, legend { font-weight: bold; padding: 0; }
+
+legend em { font-weight: normal; }
+
+.opcional { color: var(--cor-opcional); font-size: 0.8rem; font-weight: normal; }
+
+select, input[type="date"], input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background: #fff;
+  border: 1px solid #8c7f94;
+  border-radius: 4px;
+}
+
+textarea { resize: vertical; }
+
+:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+
+.opcao { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
+
+.opcao input { width: 1.6rem; height: 1.6rem; accent-color: var(--cor-destaque); }
+
+input[type="submit"], .botao {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: var(--cor-destaque);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover, .botao:hover { background: var(--cor-escura); }
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.confirmacao {
+  background: var(--cor-cartao);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.confirmacao .botao { margin-top: 1.25rem; }
+
+footer {
+  background: var(--cor-escura);
+  color: #fff;
+  text-align: center;
+  padding: 0.75rem 1rem;
+}
+
+footer p { margin: 0; }
+
+@media (min-width: 700px) {
+  header h1 { font-size: 2.2rem; }
+  main { margin-top: 2rem; }
+  form { padding: 2rem; }
+}
+
+/* Estrelas: radios escondidos, rótulos viram estrelas (ordem invertida no HTML) */
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  margin-top: 0.4rem;
+}
+
+.stars input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.stars > label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 2.2rem;
+  color: var(--cor-estrela);
+  cursor: pointer;
+}
+
+.stars > label::before { content: "\2606"; }
+
+.stars > label:hover,
+.stars > label:hover ~ label { color: #000; }
+
+.stars input:checked ~ label::before,
+.stars > label:hover::before,
+.stars > label:hover ~ label::before { content: "\2605"; }
+
+.stars input:focus-visible + label {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* Validação */
+select:user-invalid, input[type="date"]:user-invalid {
+  background-color: #fff0f3;
+  border-color: #c00018;
+}
+
+input[type="date"]:user-valid, select:user-valid {
+  background-color: #e3f5ea;
+}

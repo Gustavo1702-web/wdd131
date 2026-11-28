@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação do Produto</title>
+  <meta name="description" content="Formulário para avaliar um produto: nota, data de instalação, recursos úteis e comentário.">
+  <link rel="stylesheet" href="estilos/formulario.css">
+  <script src="scripts/formulario.js" defer></script>
+  <script src="scripts/obterdatas.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Avaliação do Produto</h1>
+  </header>
+
+  <main>
+    <form action="avaliacao.html" method="get">
+
+      <div class="campo">
+        <label for="produto">Nome do Produto</label>
+        <select id="produto" name="produto" required>
+          <option value="" disabled selected>Selecione um Produto...</option>
+        </select>
+      </div>
+
+      <fieldset class="campo classificacao">
+        <legend>Classificação Geral</legend>
+        <div class="stars">
+          <input type="radio" id="cincoestrelas" name="nota" value="5" required><label for="cincoestrelas"><span class="so-leitor">5 estrelas</span></label>
+          <input type="radio" id="quatroestrelas" name="nota" value="4" required><label for="quatroestrelas"><span class="so-leitor">4 estrelas</span></label>
+          <input type="radio" id="tresestrelas" name="nota" value="3" required><label for="tresestrelas"><span class="so-leitor">3 estrelas</span></label>
+          <input type="radio" id="duasestrelas" name="nota" value="2" required><label for="duasestrelas"><span class="so-leitor">2 estrelas</span></label>
+          <input type="radio" id="umaestrela" name="nota" value="1" required><label for="umaestrela"><span class="so-leitor">1 estrela</span></label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <label for="instalacao">Data de Instalação</label>
+        <input type="date" id="instalacao" name="instalacao" required>
+      </div>
+
+      <fieldset class="campo recursos">
+        <legend>Quais recursos você achou úteis? <em>(Marque todos que se aplicam)</em></legend>
+        <div class="opcao">
+          <input type="checkbox" id="durabilidade" name="recursos" value="durabilidade">
+          <label for="durabilidade">Durabilidade</label>
+        </div>
+        <div class="opcao">
+          <input type="checkbox" id="facilidade" name="recursos" value="facilidade-de-uso">
+          <label for="facilidade">Facilidade de Uso</label>
+        </div>
+        <div class="opcao">
+          <input type="checkbox" id="desempenho" name="recursos" value="desempenho">
+          <label for="desempenho">Desempenho</label>
+        </div>
+        <div class="opcao">
+          <input type="checkbox" id="design" name="recursos" value="design">
+          <label for="design">Design</label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <label for="avaliacao">Avaliação Escrita <span class="opcional">(opcional)</span></label>
+        <textarea id="avaliacao" name="avaliacao" rows="5"></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="usuario">Seu Nome <span class="opcional">(opcional)</span></label>
+        <input type="text" id="usuario" name="usuario" autocomplete="name">
+      </div>
+
+      <input type="submit" value="Publicar Avaliação">
+    </form>
+  </main>
+
+  <footer>
+    <p>©<span id="anoatual"></span> 🌸 Gustavo Rodrigues 🌸 Brasil</p>
+    <p>Última Modificação: <span id="ultimaModificacao"></span></p>
+  </footer>
+</body>
+</html>
