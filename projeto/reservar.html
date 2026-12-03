@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar passeio – Falésias do Cumora</title>
+  <meta name="description" content="Faça a pré-reserva do seu passeio de quadriciclo pelas falésias da Praia do Cumora e veja como chegar ao ponto de encontro.">
+  <meta name="author" content="Gustavo Rodrigues">
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/site.css">
+  <script src="scripts/comum.js" defer></script>
+  <script src="scripts/reservar.js" defer></script>
+  <script src="scripts/obterdatas.js" defer></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-topo">
+      <a class="marca" href="index.html">
+        <img src="imagens/logo.svg" alt="" width="48" height="48">
+        <span>Falésias do Cumora</span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="menu" id="menu-principal">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="roteiros.html">Roteiros</a></li>
+          <li><a href="reservar.html" aria-current="page">Reservar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    <section class="apresentacao">
+      <h1>Reservar passeio</h1>
+      <p>Preencha a pré-reserva e escolha a data. A equipe confirma o horário e a tábua de marés pelo e-mail e pelo telefone informados.</p>
+    </section>
+
+    <div class="duas-colunas">
+      <div>
+        <h2 id="titulo-formulario">Dados do passeio</h2>
+        <form class="caixa formulario" id="formulario-reserva" aria-labelledby="titulo-formulario">
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" required>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone com DDD</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(38) 99999-0123" pattern="\(?[0-9]{2}\)?\s?9?[0-9]{4}-?[0-9]{4}" title="Digite o telefone com DDD, por exemplo (38) 99999-0123" required>
+          </div>
+          <div class="campo">
+            <label for="roteiro">Roteiro</label>
+            <select id="roteiro" name="roteiro" required>
+              <option value="">Selecione um roteiro</option>
+            <option value="mirante-das-falesias">Mirante das Falésias</option>
+            <option value="trilha-do-por-do-sol">Trilha do Pôr do Sol</option>
+            <option value="expedicao-costa-vermelha">Expedição Costa Vermelha</option>
+            <option value="passeio-com-condutor">Passeio com Condutor</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="data">Data do passeio</label>
+            <input type="date" id="data" name="data" required>
+          </div>
+          <div class="campo">
+            <label for="pessoas">Número de pessoas</label>
+            <input type="number" id="pessoas" name="pessoas" min="1" max="6" value="1" required>
+            <span class="dica">Cada reserva aceita até 6 pessoas.</span>
+          </div>
+          <fieldset class="opcoes">
+            <legend>Experiência com quadriciclo</legend>
+            <label class="opcao"><input type="radio" name="experiencia" value="nunca" required> Nunca pilotei</label>
+            <label class="opcao"><input type="radio" name="experiencia" value="poucas"> Já pilotei algumas vezes</label>
+            <label class="opcao"><input type="radio" name="experiencia" value="frequente"> Piloto com frequência</label>
+          </fieldset>
+          <div class="campo">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea id="observacoes" name="observacoes" rows="4" maxlength="300"></textarea>
+          </div>
+          <label class="opcao"><input type="checkbox" name="aceite" required> Li e aceito as orientações de segurança do passeio.</label>
+          <button class="botao" type="submit">Enviar pré-reserva</button>
+        </form>
+
+        <section class="caixa secao" id="confirmacao" tabindex="-1" aria-labelledby="titulo-confirmacao" hidden>
+          <h2 id="titulo-confirmacao">Pré-reserva registrada</h2>
+          <p id="confirmacao-texto"></p>
+        </section>
+      </div>
+
+      <section class="caixa" aria-labelledby="titulo-chegar">
+        <h2 id="titulo-chegar">Como chegar</h2>
+        <p>O ponto de encontro fica na entrada da Praia do Cumora, em Pirapora, no posto de apoio da Falésias do Cumora. Chegue 20 minutos antes do horário marcado.</p>
+        <p>Atendemos todos os dias, das 8h às 17h, pelo telefone <a href="tel:+5538999990123">(38) 99999-0123</a>.</p>
+        <h3>O que levar</h3>
+        <ul>
+          <li>Documento com foto;</li>
+          <li>Protetor solar e óculos de sol;</li>
+          <li>Roupa leve e calçado firme;</li>
+          <li>Uma muda de roupa.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="secao" aria-labelledby="titulo-reservas">
+      <h2 id="titulo-reservas">Pré-reservas deste navegador</h2>
+      <p class="dica">A lista guarda apenas data, roteiro, nome e número de pessoas, e fica salva somente neste navegador.</p>
+      <ul class="lista-reservas" id="lista-reservas"></ul>
+      <button class="botao botao-contorno" type="button" id="limpar-reservas" hidden>Limpar lista</button>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <div>
+        <h2>Falésias do Cumora</h2>
+        <p>Passeios de quadriciclo pelas falésias da Praia do Cumora, em Pirapora.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="roteiros.html">Roteiros</a></li>
+          <li><a href="reservar.html">Reservar</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h2>Contato</h2>
+        <p>Praia do Cumora, Pirapora<br>Todos os dias, das 8h às 17h<br>
+        <a href="tel:+5538999990123">(38) 99999-0123</a><br>
+        <a href="mailto:contato@falesiasdocumora.com.br">contato@falesiasdocumora.com.br</a></p>
+      </address>
+    </div>
+    <p class="direitos">&copy; <span id="anoatual">2026</span> Falésias do Cumora. Projeto acadêmico do curso WDD131.<br>Última modificação: <span id="ultimaModificacao">02/12/2026 18:43</span></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roteiros de quadriciclo – Falésias do Cumora</title>
+  <meta name="description" content="Conheça os roteiros de quadriciclo da Praia do Cumora, com nível, duração e preço, e escolha o melhor para o seu grupo.">
+  <meta name="author" content="Gustavo Rodrigues">
+  <link rel="icon" href="imagens/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/site.css">
+  <script src="scripts/comum.js" defer></script>
+  <script src="scripts/roteiros.js" defer></script>
+  <script src="scripts/obterdatas.js" defer></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-topo">
+      <a class="marca" href="index.html">
+        <img src="imagens/logo.svg" alt="" width="48" height="48">
+        <span>Falésias do Cumora</span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="menu" id="menu-principal">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="roteiros.html" aria-current="page">Roteiros</a></li>
+          <li><a href="reservar.html">Reservar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    <section class="apresentacao">
+      <h1>Roteiros de quadriciclo</h1>
+      <p>Todos os passeios incluem capacete, orientação de segurança e guia. Os preços são por pessoa.</p>
+    </section>
+
+    <section aria-labelledby="titulo-escolha">
+      <h2 id="titulo-escolha">Escolha seu roteiro</h2>
+      <form class="caixa filtros" id="filtros">
+        <fieldset class="opcoes">
+          <legend>Nível do roteiro</legend>
+          <label class="opcao"><input type="radio" name="nivel" value="todos" checked> Todos</label>
+          <label class="opcao"><input type="radio" name="nivel" value="facil"> Fácil</label>
+          <label class="opcao"><input type="radio" name="nivel" value="moderado"> Moderado</label>
+          <label class="opcao"><input type="radio" name="nivel" value="avancado"> Avançado</label>
+        </fieldset>
+        <div class="campo">
+          <label for="ordem">Ordenar por</label>
+          <select id="ordem" name="ordem">
+            <option value="padrao">Ordem sugerida</option>
+            <option value="preco">Menor preço</option>
+            <option value="duracao">Menor duração</option>
+          </select>
+        </div>
+      </form>
+      <p id="contagem" aria-live="polite"></p>
+      <ul class="cartoes" id="lista-roteiros"></ul>
+      <noscript><p>Ative o JavaScript do navegador para ver a lista de roteiros.</p></noscript>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-faq">
+      <h2 id="titulo-faq">Perguntas frequentes</h2>
+      <div class="faq">
+        <details class="caixa">
+          <summary>Preciso ter experiência para pilotar?</summary>
+          <p>Não. Antes da saída, toda a equipe dá um treinamento rápido de pilotagem. Para pilotar, é preciso ter 18 anos ou mais. Quem prefere não pilotar pode escolher o passeio com condutor, e crianças podem ir como passageiras, acompanhadas de um responsável.</p>
+        </details>
+        <details class="caixa">
+          <summary>Qual é a melhor época e o melhor horário?</summary>
+          <p>O passeio funciona o ano todo. Os dias de maré baixa deixam a faixa de areia mais larga, e o fim da tarde traz a luz alaranjada nas falésias. Confirmamos a tábua de marés ao fechar a reserva.</p>
+        </details>
+        <details class="caixa">
+          <summary>O que devo levar?</summary>
+          <p>Leve protetor solar, óculos de sol, roupa leve que possa sujar, calçado firme e uma muda de roupa. O capacete já está incluso.</p>
+        </details>
+        <details class="caixa">
+          <summary>O passeio é seguro?</summary>
+          <p>Todos recebem capacete e orientação de segurança, e um guia acompanha o grupo durante o trajeto. Em caso de chuva forte ou mar agitado, o passeio é remarcado sem custo.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <div>
+        <h2>Falésias do Cumora</h2>
+        <p>Passeios de quadriciclo pelas falésias da Praia do Cumora, em Pirapora.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Páginas</h2>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="roteiros.html">Roteiros</a></li>
+          <li><a href="reservar.html">Reservar</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h2>Contato</h2>
+        <p>Praia do Cumora, Pirapora<br>Todos os dias, das 8h às 17h<br>
+        <a href="tel:+5538999990123">(38) 99999-0123</a><br>
+        <a href="mailto:contato@falesiasdocumora.com.br">contato@falesiasdocumora.com.br</a></p>
+      </address>
+    </div>
+    <p class="direitos">&copy; <span id="anoatual">2026</span> Falésias do Cumora. Projeto acadêmico do curso WDD131.<br>Última modificação: <span id="ultimaModificacao">02/12/2026 18:43</span></p>
+  </footer>
+</body>
+</html>
